@@ -1,0 +1,21 @@
+{
+  "name": "salesmanager",
+  "version": "1.0.0",
+  "description": "product information",
+  "license": "ISC",
+  "author": "sarah.o",
+  "type": "commonjs",
+  "main": "app.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "start": "nodemon app.js"
+  },
+  "dependencies": {
+    "body-parser": "^2.2.0",
+    "dotenv": "^17.2.2",
+    "dotgitignore": "^2.1.0",
+    "express": "^5.1.0",
+    "mongoose": "^8.18.0",
+    "nodemon": "^3.1.10"
+  }
+}
