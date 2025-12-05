@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+    <title>Stocks</title>
+</head>
+<body>
+    
+    <div class="container">
+        <div class="row">
+             <% stocks.reverse().forEach((goods)=>{ %>
+            <div class="col-sm-4 shadow gap-2 p-2 text-center mt-2">
+                <div>
+                  <h3 class="bg-secondary text-light w-100 p-2"><%= goods.title %></h3>
+                </div>
+            <div><b>Description-</b> <%= goods.description %></div>
+             <div><b>Cost-</b> <%= goods.cost %></div>
+              <div><b>Quantity-</b> <%= goods.quantity %></div>
+              <hr>
+
+              <div class="row">
+
+                <div class="col-sm-3">
+                  <a class="primary" href="/edit-form/<%=goods._id%>">
+                    <button class="btn btn-success"> <i class="fa fa-info"></i> </button>
+                </a>
+                </div>
+
+              <button class="btn btn-warning col-sm-3">
+                <a class="text-light" href="/get-product/<%= goods._id %>">
+                  <i class="fa fa-edit"></i>
+                </a>
+              </button>
+
+
+              <form method="POST" action="/delete-product?_method=DELETE" enctype="application/x-www-form-urlencoded">
+                <input type="hidden" name="id" value= <%= goods._id %> >
+                <button class="btn btn-info col-sm-3" type="submit">
+                  <i class="fa fa-trash-o"></i>
+                </button></div>
+              </form>
+            </div>
+            
+       <% }) %>
+        </div>
+
+    </div>
+</body>
+</html>

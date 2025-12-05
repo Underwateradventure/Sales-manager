@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About</title>
+</head>
+<body>
+    <h3>The about page</h3>
+
+    
+    <hr>
+
+    <div>
+        <% data.forEach((dt)=>{ %>
+        <h4> Name - <%= dt.age %> <h4>
+        <p>Location - <%= dt.race %></p>
+            <hr>
+       <% }) %>
+    </div>
+
+
+    <div>
+        <% if(info == true){ %>
+            <h3>Register here</h3>
+
+            <%}else{%>
+            
+            <button>re enter info</button>
+       <% } %>
+    </div>
+</body>
+</html>

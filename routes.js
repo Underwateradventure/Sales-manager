@@ -3,6 +3,7 @@ let router = express.Router();
 let stockController = require('./controllers/stockController');
 let userController = require('./controllers/userController');
 let customerController = require('./controllers/customerController');
+require('./controllers/homeController')
 
 
 // stock routes
@@ -10,8 +11,10 @@ router.get('/test', testing);
 router.post('/post-stock', postProduct);
 router.delete('/delete-product', obselete);
 router.put('/edit-product', edit);
-router.get('/get-stocks', allStock);
+router.get('/stocks', allStock);
 router.get('/get-product/:id', oneProduct);
+router.get('/post-a-pro', getPostProduct);
+router.get('/edit-form/:id', editPostForm)
 
 
 // user routes
@@ -29,5 +32,9 @@ router.get('/get-customers', getCustomers);
 router.delete('/delete-customer', deleteCustomer);
 router.put('/edit-customer', editCustomer);
 
+
+// about home routes
+router.get('/', home);
+router.get('/about', about);
 
 module.exports = router
